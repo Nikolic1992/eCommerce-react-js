@@ -1,33 +1,124 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/archivo/wdth.css";
 
-@theme {
-  --color-mainBlue: #003f62;
-  --color-mainYellow: #eda415;
-  --color-lightGray: #f4f4f4;
-  --color-textWhite: #fff;
-  --color-textDark: #292d32;
-  --color-lightBlue: #b3d4e5;
-  --color-grayColor: #b6b6b6;
+/* The design is light only: ignore the system setting in shadcn's dark styles. */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Palette sampled from the catalogue: lilac joggers, a tomato-red scarf and a
+ * bottle-green polo, over white product photography.
+ */
+:root {
+  color-scheme: light;
+
+  --background: #ffffff;
+  --foreground: #171412;
+  --card: #ffffff;
+  --card-foreground: #171412;
+  --popover: #ffffff;
+  --popover-foreground: #171412;
+  --primary: #171412;
+  --primary-foreground: #ffffff;
+  --secondary: #f1efed;
+  --secondary-foreground: #171412;
+  --muted: #f1efed;
+  --muted-foreground: #67615b;
+  --accent: #ece4f7;
+  --accent-foreground: #171412;
+  --destructive: #b92d16;
+  --border: #dedad6;
+  --input: #8d8680;
+  --ring: #5b3fa6;
+  --radius: 0.25rem;
+
+  --lilac: #c9b6e4;
+  --tomato: #f0573c;
+  --bottle: #17382a;
+  --bottle-foreground: #eaf3ec;
 }
 
-/* Loader */
+@theme inline {
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
 
-.loader {
-  width: 48px;
-  height: 48px;
-  border: 5px solid #003f62;
-  border-bottom-color: transparent;
-  border-radius: 50%;
-  display: inline-block;
-  box-sizing: border-box;
-  animation: rotation 1s linear infinite;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-lilac: var(--lilac);
+  --color-tomato: var(--tomato);
+  --color-bottle: var(--bottle);
+  --color-bottle-foreground: var(--bottle-foreground);
+
+  --radius-xs: calc(var(--radius) / 2);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.5);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes rotation {
-  0% {
-    transform: rotate(0deg);
+@layer base {
+  * {
+    @apply border-border;
   }
-  100% {
-    transform: rotate(360deg);
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Page gutter and maximum width, shared by every section. */
+@utility wrap {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3.5vw, 3.5rem);
+}
+
+/* Headline voice: Archivo on its widest setting. */
+@utility display {
+  font-stretch: 122%;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
 }
